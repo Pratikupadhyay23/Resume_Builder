@@ -1,0 +1,95 @@
+@media print {
+  /* Hide all editor UI, customize sidebar, header buttons */
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 12pt !important;
+  }
+
+  /* Hide interactive workspace panels */
+  .app-container {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar,
+  .customizer-sidebar,
+  .preview-toolbar,
+  .app-header,
+  .mobile-tabs,
+  button,
+  .btn,
+  .theme-toggle,
+  .custom-section-creator {
+    display: none !important;
+  }
+
+  /* Position and scale preview for exact printing */
+  .preview-workspace {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* Reset scaling transforms so the resume renders at 1:1 scale */
+  .resume-paper-wrapper {
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
+
+  .resume-paper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Page break rules to prevent awkward section splitting */
+  .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .section-container {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Set paper print rules */
+  @page {
+    size: A4 portrait;
+    margin: 0; /* Let the custom margins within our templates handle borders */
+  }
+
+  /* Force display of backgrounds (colors, borders, gradients) in browsers */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
